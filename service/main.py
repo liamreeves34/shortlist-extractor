@@ -46,6 +46,24 @@ def healthz(request: Request) -> Health:
     return Health(backend=settings.EXTRACTOR_BACKEND, connector_mode=settings.CONNECTOR_MODE)
 
 
+def text_input(body: ExtractRequest) -> str:
+    """What the backend reads for a text request.
+
+    With a header (title + organization, optional location) it's header + body, the shape
+    every backend was trained and evaluated on. Without one, the text exactly as sent.
+    """
+    if body.title is None:
+        return body.text
+    return render_posting(
+        {
+            "title": body.title,
+            "organization": body.organization,
+            "location_raw": body.location,
+            "text": body.text,
+        }
+    )
+
+
 # I need /v1/extract
 @app.post("/v1/extract", response_model=ExtractResponse)
 def extract(body: ExtractRequest, request: Request) -> ExtractResponse:
@@ -72,9 +90,7 @@ def extract(body: ExtractRequest, request: Request) -> ExtractResponse:
             # header + body, the same shape the backends are trained and evaluated on
             text = render_posting(posting[0].model_dump())
     else:
-        text = (
-            body.text
-        )  # if there was no URL, we just put the provided text as what we want to extract
+        text = text_input(body)  # header + body when the caller sent the header
     fields = list(
         body.fields or ALL_FIELDS
     )  # we either get all fields or a few depending on whether other fields are unchanged since last extract.

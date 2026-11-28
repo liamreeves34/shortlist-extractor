@@ -57,3 +57,58 @@ def test_extract_url_in_stub_mode_never_fetches(api, network):
     response = api.post("/v1/extract", json={"url": "https://jobs.lever.co/quillworks/abc-123"})
     assert response.status_code == 200
     assert network.requests == []
+
+
+# ---------- header + body for text requests ----------
+
+
+def test_text_input_adds_the_board_header():
+    from service.main import text_input
+    from service.schemas import ExtractRequest
+
+    body = ExtractRequest(
+        text="We review applications on a rolling basis.",
+        title="Data Intern",
+        organization="Acme",
+        location="Austin, TX",
+    )
+    assert text_input(body) == (
+        "Data Intern\nOrganization: Acme\nLocation: Austin, TX\n\n"
+        "We review applications on a rolling basis."
+    )
+
+
+def test_text_input_without_location_skips_that_line():
+    from service.main import text_input
+    from service.schemas import ExtractRequest
+
+    body = ExtractRequest(text="Body.", title="Data Intern", organization="Acme")
+    assert text_input(body) == "Data Intern\nOrganization: Acme\n\nBody."
+
+
+def test_text_input_without_header_is_unchanged():
+    from service.main import text_input
+    from service.schemas import ExtractRequest
+
+    assert text_input(ExtractRequest(text="Just the body.")) == "Just the body."
+
+
+def test_extract_accepts_text_with_header(api):
+    response = api.post(
+        "/v1/extract",
+        json={"text": "Body.", "title": "Data Intern", "organization": "Acme", "fields": ["title"]},
+    )
+    assert response.status_code == 200
+
+
+def test_extract_rejects_title_without_organization(api):
+    response = api.post("/v1/extract", json={"text": "Body.", "title": "Data Intern"})
+    assert response.status_code == 422
+
+
+def test_extract_rejects_header_with_url(api):
+    response = api.post(
+        "/v1/extract",
+        json={"url": "https://jobs.lever.co/example/1", "title": "T", "organization": "O"},
+    )
+    assert response.status_code == 422
