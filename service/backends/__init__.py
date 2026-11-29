@@ -21,6 +21,8 @@ def load_backend(name: str) -> Backend:
         from service.backends.teacher import TeacherBackend
 
         return TeacherBackend()
-    # Added later:
-    # if name == "student": from service.backends.student import StudentBackend; return StudentBackend()
+    if name == "student":
+        from service.backends.student import StudentBackend
+
+        return StudentBackend()
     raise NotImplementedError(f"Backend {name!r} isn't built yet.")

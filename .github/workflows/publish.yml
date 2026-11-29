@@ -2,6 +2,8 @@
 # whenever you push a version tag, for example:
 #   git tag v0.1.0 ; git push origin v0.1.0
 # The image appears as ghcr.io/<your-username>/shortlist-extractor:0.1.0 (and :latest).
+# Since Stage 6.5 every tag also publishes the ML image with the student backend:
+# :0.5.0-ml (and :latest-ml), built with INSTALL_ML=true.
 
 name: Publish image
 
@@ -39,3 +41,24 @@ jobs:
           push: true
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
+
+      # The ML image: same Dockerfile, plus CPU PyTorch + transformers + peft.
+      # suffix=-ml turns 0.5.0 into 0.5.0-ml and latest into latest-ml.
+      - id: meta-ml
+        uses: docker/metadata-action@v5
+        with:
+          images: ghcr.io/${{ github.repository }}
+          flavor: |
+            latest=false
+            suffix=-ml,onlatest=true
+          tags: |
+            type=semver,pattern={{version}}
+            type=raw,value=latest
+
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: true
+          build-args: INSTALL_ML=true
+          tags: ${{ steps.meta-ml.outputs.tags }}
+          labels: ${{ steps.meta-ml.outputs.labels }}

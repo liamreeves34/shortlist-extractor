@@ -41,6 +41,7 @@ import hashlib
 import json
 from pathlib import Path
 
+from service.backends.student_format import EVIDENCE_NOTE
 from service.normalize import render_posting
 from service.schemas import ALL_FIELDS
 
@@ -54,12 +55,9 @@ OUT = PROJECT_ROOT / "data" / "sft"
 
 VAL_SHARE = 0.05
 
-# Added to the student prompt when answers carry evidence, so the prompt describes the
-# answer's real shape. student.py must send the exact system prompt saved in meta.json.
-EVIDENCE_NOTE = (
-    'Write each key as {"value": <the value>, "evidence": <the shortest passage from the '
-    "posting that supports it, copied exactly, or null when the value is not stated>}."
-)
+# EVIDENCE_NOTE is added to the student prompt when answers carry evidence. It lives in
+# service/backends/student_format.py, which student.py also uses, so training and serving
+# always build the same prompt.
 
 
 def newest_by_hash(path: Path) -> dict[str, dict]:

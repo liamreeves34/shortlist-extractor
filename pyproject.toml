@@ -27,7 +27,6 @@ dev = [
 # Serving the student on CPU (Stage 6.5). Only installed with --group ml; the Docker image
 # installs it only when built with INSTALL_ML=true. torch comes from PyTorch's CPU-only index.
 ml = [
-    "pandas>=3.0.6",
     "peft>=0.22.0",
     "torch>=2.14.1",
     "transformers>=5.24.1",
