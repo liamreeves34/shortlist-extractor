@@ -60,3 +60,32 @@ One section per run of `eval.run`; newest last.
 | skills | recall | 0.839 | [0.778, 0.895] |
 | skills | f1 | 0.875 | [0.829, 0.916] |
 
+## student (student-1@16c61de) on test, 2026-11-28
+
+93 labeled postings (32 in the split left unlabeled: over the 3-per-organization cap, or empty). Intervals: 1000 bootstrap resamples of postings.
+
+| Field | Metric | Score | 95% interval |
+| --- | --- | --- | --- |
+| title | exact | 0.839 | [0.763, 0.914] |
+| organization | exact | 0.871 | [0.796, 0.935] |
+| location | exact | 0.839 | [0.763, 0.903] |
+| start_term | exact | 0.935 | [0.882, 0.978] |
+| deadline | exact | 1.000 | [1.000, 1.000] |
+| deadline_type | accuracy | 0.968 | [0.925, 1.000] |
+| deadline_type | macro_f1 | 0.891 | [0.708, 1.000] |
+| degree_levels | precision | 1.000 | [1.000, 1.000] |
+| degree_levels | recall | 0.922 | [0.878, 0.966] |
+| degree_levels | f1 | 0.960 | [0.935, 0.982] |
+| citizenship | accuracy | 0.989 | [0.968, 1.000] |
+| citizenship | macro_f1 | 0.915 | [0.733, 1.000] |
+| clearance | accuracy | 1.000 | [1.000, 1.000] |
+| clearance | macro_f1 | 1.000 | [1.000, 1.000] |
+| work_mode | accuracy | 0.839 | [0.763, 0.903] |
+| work_mode | macro_f1 | 0.850 | [0.773, 0.911] |
+| pay | min | 1.000 | [1.000, 1.000] |
+| pay | max | 1.000 | [1.000, 1.000] |
+| pay | period | 1.000 | [1.000, 1.000] |
+| skills | precision | 0.907 | [0.850, 0.953] |
+| skills | recall | 0.813 | [0.736, 0.877] |
+| skills | f1 | 0.857 | [0.805, 0.902] |
+

@@ -5,7 +5,9 @@ import httpx
 from .models import ExtractionResult, FetchedPosting, FieldValue
 from .stub_data import STUB_FIELDS, stub_postings
 
-TIMEOUT_SECONDS = 30.0
+# Seconds to wait for the extractor. Background jobs can wait longer for the CPU student:
+# set EXTRACTOR_TIMEOUT (compose.yaml uses 300).
+TIMEOUT_SECONDS = float(os.environ.get("EXTRACTOR_TIMEOUT", "30"))
 
 
 class ExtractionError(Exception):
