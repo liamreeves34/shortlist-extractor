@@ -53,11 +53,11 @@ Two images are published for each release on `ghcr.io/liamreeves34/shortlist-ext
 
 | Tag | Contains | Size |
 | --- | --- | --- |
-| `<version>` (e.g. `0.5.1`) | The service with the `stub`, `rules` and `teacher` backends | small |
-| `<version>-ml` (e.g. `0.5.1-ml`) | The same plus CPU PyTorch and the `student` backend | ~1.2 GB, plus ~3.5 GB of model downloaded on first start |
+| `<version>` (e.g. `1.0.0`) | The service with the `stub`, `rules` and `teacher` backends | small |
+| `<version>-ml` (e.g. `1.0.0-ml`) | The same plus CPU PyTorch and the `student` backend | ~1.2 GB, plus ~3.5 GB of model downloaded on first start |
 
 ```bash
-docker run -p 8001:8001 ghcr.io/liamreeves34/shortlist-extractor:0.5.1
+docker run -p 8001:8001 ghcr.io/liamreeves34/shortlist-extractor:1.0.0
 ```
 
 Then open http://localhost:8001/docs to try every endpoint in the browser. By default it returns canned answers and never touches the network. The student, reading real job boards:
@@ -68,7 +68,7 @@ docker run -p 8001:8001 -v hf-cache:/hf-cache \
   -e STUDENT_ADAPTER=liamreeves34/shortlist-student-lora \
   -e STUDENT_ADAPTER_REVISION=16c61ded393b21b99e0ebb8ac4efac88160b7fa7 \
   -e STUDENT_DEVICE=cpu \
-  ghcr.io/liamreeves34/shortlist-extractor:0.5.1-ml
+  ghcr.io/liamreeves34/shortlist-extractor:1.0.0-ml
 ```
 
 The first start downloads the base model and the adapter (pinned to the commit that was evaluated) and takes a few minutes; `GET /healthz` answers once the model is loaded.
